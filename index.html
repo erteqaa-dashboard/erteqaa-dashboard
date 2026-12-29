@@ -1,0 +1,610 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشروع ارتقاء | لوحة تحليل المسميات الوظيفية</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* رسم توزيع الشاغلين حسب المدة المتبقية حتى التقاعد */
+        .retirement-chart-container {
+            background: #fff;
+            border: 1px solid #e8eaf0;
+            border-radius: 16px;
+            padding: 25px 20px 20px;
+            margin-top: 25px;
+            overflow: hidden;
+        }
+
+        .retirement-chart-container h3 {
+            margin: 0 0 25px;
+            font-size: 16px;
+            color: #26344b;
+        }
+
+        .retirement-legend {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 22px;
+            margin-bottom: 25px;
+            font-size: 12px;
+            color: #596579;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .legend-color {
+            width: 11px;
+            height: 11px;
+            border-radius: 3px;
+        }
+
+        .legend-green {
+            background: #39966e;
+        }
+
+        .legend-gold {
+            background: #d7a844;
+        }
+
+        .retirement-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            gap: 12px;
+            min-height: 250px;
+            padding: 15px 5px 0;
+            border-bottom: 1px solid #e5e8ee;
+        }
+
+        .retirement-bar-column {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            height: 250px;
+        }
+
+        .retirement-stacked-bar {
+            width: min(55px, 85%);
+            height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            border-radius: 7px 7px 0 0;
+            overflow: hidden;
+        }
+
+        .retirement-segment {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 0;
+            font-size: 12px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .retirement-segment.met {
+            background: #39966e;
+        }
+
+        .retirement-segment.not-met {
+            background: #d7a844;
+            color: #26344b;
+        }
+
+        .retirement-job-name {
+            min-height: 45px;
+            padding-top: 10px;
+            text-align: center;
+            font-size: 10px;
+            line-height: 1.6;
+            color: #596579;
+            max-width: 90px;
+        }
+
+        @media (max-width: 650px) {
+            .retirement-chart-container {
+                padding: 18px 8px;
+            }
+
+            .retirement-chart {
+                gap: 5px;
+            }
+
+            .retirement-stacked-bar {
+                width: 35px;
+            }
+
+            .retirement-job-name {
+                font-size: 9px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="brand">
+        <div class="logo">ا</div>
+        <div>
+            <h1>مشروع ارتقاء</h1>
+            <p>لوحة تحليل المسميات الوظيفية</p>
+        </div>
+    </div>
+
+    <div class="ministry">
+        وزارة الإسكان والتخطيط العمراني
+        <span>سلطنة عُمان</span>
+    </div>
+</header>
+
+<main class="main-container">
+
+    <section class="welcome">
+        <div>
+            <span class="welcome-label">لوحة المتابعة والتحليل</span>
+            <h2>مرحباً بك في مشروع ارتقاء</h2>
+            <p>تحليل المسميات الوظيفية وتحديد فرص التطوير بالمديرية العامة للشؤون الإدارية والمالية.</p>
+        </div>
+        <div class="project-number">
+            ERTEQAA
+            <span>2026</span>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="about-heading">
+            <div>
+                <span class="mini-label">عن المشروع</span>
+                <h2>نحو وظائف أكثر مواءمة للمستقبل</h2>
+            </div>
+        </div>
+
+        <p>
+            يهدف مشروع ارتقاء إلى تحديد المسميات الوظيفية المتأثرة بالتحولات،
+            وتحليل احتياجاتها التطويرية، واقتراح المعالجات المناسبة.
+        </p>
+
+        <div class="pillars">
+            <div class="pillar"><span class="pillar-dot digital"></span>التحول الرقمي</div>
+            <div class="pillar"><span class="pillar-dot tasks"></span>تغير المهام والمسؤوليات</div>
+            <div class="pillar"><span class="pillar-dot aging"></span>تقادم الوظائف</div>
+        </div>
+
+        <div class="scope">
+            <span>نطاق الدراسة</span>
+            <strong>المديرية العامة للشؤون الإدارية والمالية</strong>
+        </div>
+    </section>
+
+    <nav class="dashboard-nav">
+        <a class="nav-item active" href="#overview">نظرة عامة</a>
+        <a class="nav-item" href="#indicators">المؤشرات الرئيسية</a>
+        <a class="nav-item" href="#retirement">مؤشرات التقاعد</a>
+        <a class="nav-item" href="#job-analysis">تحليل الأوصاف الوظيفية</a>
+        <a class="nav-item" href="#qualifications">المؤهلات والتخصصات</a>
+        <a class="nav-item" href="#analysis">التحليلات</a>
+        <a class="nav-item" href="#recommendations">التوصيات</a>
+    </nav>
+
+    <section id="overview">
+        <div class="section-title" id="indicators">
+            <div>
+                <h2>المؤشرات الرئيسية</h2>
+                <p>ملخص بيانات المسميات الوظيفية المشمولة بالدراسة</p>
+            </div>
+            <span class="section-tag">نظرة عامة</span>
+        </div>
+
+        <section class="cards">
+            <div class="card">
+                <div class="card-top"><span>المسميات محل الدراسة</span><div class="card-icon">01</div></div>
+                <h3>8</h3>
+                <small>مسمى وظيفي</small>
+            </div>
+
+            <div class="card">
+                <div class="card-top"><span>إجمالي الشاغلين</span><div class="card-icon">02</div></div>
+                <h3>23</h3>
+                <small>موظفاً</small>
+            </div>
+
+            <div class="card">
+                <div class="card-top"><span>المستوفون لمعيار المدة المتبقية</span><div class="card-icon">03</div></div>
+                <h3>22</h3>
+                <small>4 سنوات فأكثر حتى التقاعد</small>
+            </div>
+
+            <div class="card">
+                <div class="card-top"><span>غير المستوفين للمعيار</span><div class="card-icon">04</div></div>
+                <h3>1</h3>
+                <small>أقل من 4 سنوات حتى التقاعد</small>
+            </div>
+
+            <div class="card">
+                <div class="card-top"><span>تحليل المهام الفعلية</span><div class="card-icon">05</div></div>
+                <h3 class="status-text">قيد الاستكمال</h3>
+                <small>بانتظار استكمال المقابلات</small>
+            </div>
+        </section>
+    </section>
+
+    <section class="retirement-section" id="retirement">
+        <div class="section-title">
+            <div>
+                <h2>تحليل المدة المتبقية حتى التقاعد</h2>
+                <p>توزيع الشاغلين وفق معيار الأربع سنوات المعتمد ضمن الدراسة الحالية.</p>
+            </div>
+            <span class="section-tag">تحليل التقاعد</span>
+        </div>
+
+        <div class="retirement-summary">
+            <div class="retirement-box">
+                <span>نسبة المستوفين للمعيار</span>
+                <h3>95.7%</h3>
+                <small>22 من أصل 23 موظفاً</small>
+            </div>
+            <div class="retirement-box">
+                <span>نسبة غير المستوفين للمعيار</span>
+                <h3>4.3%</h3>
+                <small>موظف واحد من أصل 23</small>
+            </div>
+        </div>
+
+        <!-- الرسم البياني الرأسي المكدّس -->
+        <div class="retirement-chart-container">
+            <h3>توزيع الشاغلين حسب المسمى الوظيفي</h3>
+
+            <div class="retirement-legend">
+                <div class="legend-item">
+                    <span class="legend-color legend-green"></span>
+                    <span>مستوفون للمعيار (4 سنوات فأكثر)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color legend-gold"></span>
+                    <span>غير مستوفين للمعيار (أقل من 4 سنوات)</span>
+                </div>
+            </div>
+
+            <div class="retirement-chart">
+
+                <div class="retirement-bar-column">
+                    <div class="retirement-stacked-bar">
+                        <div class="retirement-segment met" style="height:20px;">1</div>
+                    </div>
+                    <span class="retirement-job-name">فني مسح كميات</span>
+                </div>
+
+                <div class="retirement-bar-column">
+                    <div class="retirement-stacked-bar">
+                        <div class="retirement-segment met" style="height:20px;">1</div>
+                    </div>
+                    <span class="retirement-job-name">فني وثائق</span>
+                </div>
+
+                <div class="retirement-bar-column">
+                    <div class="retirement-stacked-bar">
+                        <div class="retirement-segment met" style="height:20px;">1</div>
+                    </div>
+                    <span class="retirement-job-name">كهربائي ثالث</span>
+                </div>
+
+                <div class="retirement-bar-column">
+                    <div class="retirement-stacked-bar">
+                        <div class="retirement-segment not-met" style="height:20px;">1</div>
+                        <div class="retirement-segment met" style="height:160px;">8</div>
+                    </div>
+                    <span class="retirement-job-name">مدخل بيانات</span>
+                </div>
+
+                <div class="retirement-bar-column">
+                    <div class="retirement-stacked-bar">
+                        <div class="retirement-segment met" style="height:120px;">6</div>
+                    </div>
+                    <span class="retirement-job-name">مراسل</span>
+                </div>
+
+                <div class="retirement-bar-column">
+                    <div class="retirement-stacked-bar">
+                        <div class="retirement-segment met" style="height:20px;">1</div>
+                    </div>
+                    <span class="retirement-job-name">منظم ملفات</span>
+                </div>
+
+                <div class="retirement-bar-column">
+                    <div class="retirement-stacked-bar">
+                        <div class="retirement-segment met" style="height:40px;">2</div>
+                    </div>
+                    <span class="retirement-job-name">معاون خدمة</span>
+                </div>
+
+                <div class="retirement-bar-column">
+                    <div class="retirement-stacked-bar">
+                        <div class="retirement-segment met" style="height:40px;">2</div>
+                    </div>
+                    <span class="retirement-job-name">مراقب مباني</span>
+                </div>
+
+            </div>
+        </div>
+
+        <p class="data-note">
+            ملاحظة: تعكس هذه المؤشرات نتائج الحصر الحالي للمسميات الثمانية في نطاق الدراسة،
+            ولا تمثل نتائج التقييم النهائي لتأثر الوظائف أو تحديد مسارات المعالجة.
+        </p>
+    </section>
+
+    <!-- تحليل الأوصاف الوظيفية -->
+    <section class="retirement-section" id="job-analysis">
+        <div class="section-title">
+            <div>
+                <h2>تحليل الأوصاف الوظيفية والمهام</h2>
+                <p>ملخص الوصف الرسمي وملاحظات طبيعة العمل للمسميات الأربعة في المرحلة التجريبية.</p>
+            </div>
+            <span class="section-tag">4 من 8 مسميات</span>
+        </div>
+
+        <div class="job-cards">
+
+            <article class="job-card">
+                <div class="job-card-head">
+                    <div><h3>مدخل بيانات</h3><span>9 شاغلين</span></div>
+                    <span class="job-status">تحليل أولي</span>
+                </div>
+                <p class="job-purpose">
+                    تنفيذ أعمال إدخال البيانات وتدقيقها واستخراج المعلومات والإحصاءات من الأنظمة والبرامج المستخدمة.
+                </p>
+                <div class="job-detail-grid">
+                    <div>
+                        <h4>أبرز مهام الوصف الرسمي</h4>
+                        <ul>
+                            <li>إدخال البيانات وتدقيق صحتها.</li>
+                            <li>استخراج البيانات والإحصاءات وإعداد التقارير.</li>
+                            <li>تنظيم الوثائق والملفات وتحديثها.</li>
+                            <li>إعداد الكشوفات والجداول والنماذج.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>ملاحظات العمل الفعلي</h4>
+                        <ul>
+                            <li>يستخدم الشاغلون نظام «سلاسة» لإدخال البيانات وتخزينها واستخراج الإحصاءات.</li>
+                            <li>أفادت المعلومات المتاحة بتمكن الموظفين من استخدام النظام، ولا تظهر حالياً حاجة تدريبية عليه.</li>
+                            <li>التحليل التفصيلي للمهام الفعلية بانتظار استكمال المقابلات.</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="job-insight">
+                    <strong>قراءة أولية:</strong>
+                    استخدام نظام إلكتروني لا يثبت بحد ذاته وجود تأثر حديث أو فجوة؛
+                    ويلزم التحقق من تغير المهام ومتطلبات العمل.
+                </p>
+            </article>
+
+            <article class="job-card">
+                <div class="job-card-head">
+                    <div><h3>مراسل</h3><span>6 شاغلين</span></div>
+                    <span class="job-status warning">مؤشر يستدعي الدراسة</span>
+                </div>
+                <p class="job-purpose">
+                    تنفيذ أعمال توزيع واستلام المراسلات وتصوير المستندات والأعمال المساندة المرتبطة بها.
+                </p>
+                <div class="job-detail-grid">
+                    <div>
+                        <h4>أبرز مهام الوصف الرسمي</h4>
+                        <ul>
+                            <li>توزيع المراسلات والمعاملات على وحدات الوزارة.</li>
+                            <li>استلام البريد والمراسلات الواردة.</li>
+                            <li>تصوير المراسلات والمستندات.</li>
+                            <li>المحافظة على سرية الوثائق.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>ملاحظات العمل الفعلي</h4>
+                        <ul>
+                            <li>المراسلات الإلكترونية مستخدمة في جميع المديريات.</li>
+                            <li>بحسب الملاحظات الميدانية، تتركز المهام في نقل المراسلات وتصويرها، والتصوير نادر المشاهدة.</li>
+                            <li>وردت إجابتان فقط على الاستبيان من أصل ستة؛ فلا تعمم نتائجهما على الجميع.</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="job-insight">
+                    <strong>قراءة أولية:</strong>
+                    توجد مؤشرات على انخفاض بعض الأعمال الورقية؛ وتستدعي دراسة حجم الطلب الفعلي
+                    وإمكانية تنظيم خدمة مراسلات مشتركة. لم يثبت تقادم الوظيفة أو عدم الحاجة إليها.
+                </p>
+            </article>
+
+            <article class="job-card">
+                <div class="job-card-head">
+                    <div><h3>منظم ملفات</h3><span>شاغل واحد</span></div>
+                    <span class="job-status">تحليل أولي</span>
+                </div>
+                <p class="job-purpose">
+                    القيام بأعمال حفظ واستخراج وتنظيم الملفات والوثائق الورقية.
+                </p>
+                <div class="job-detail-grid">
+                    <div>
+                        <h4>أبرز مهام الوصف الرسمي</h4>
+                        <ul>
+                            <li>فرز الملفات والمستندات وحفظها وتنظيمها.</li>
+                            <li>استخراج الملفات والوثائق عند الحاجة.</li>
+                            <li>المحافظة على سلامة الوثائق وسريتها.</li>
+                            <li>التعامل مع المستندات وفق التعليمات المعتمدة.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>ملاحظات العمل الفعلي</h4>
+                        <ul>
+                            <li>العمل موزع تقريباً بالتساوي بين الورقي والإلكتروني وفق الملاحظة الميدانية.</li>
+                            <li>يشمل حفظ الملفات الورقية وتنظيمها في المخازن.</li>
+                            <li>تُمسح الوثائق ضوئياً وتحفظ نسخها على جهاز الكمبيوتر.</li>
+                            <li>لا يوجد، وفق المعلومات المتاحة، نظام أرشفة إلكترونية متكامل.</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="job-insight">
+                    <strong>قراءة أولية:</strong>
+                    التقنية تدعم جزءاً من العمل ولا تلغي التعامل الورقي.
+                    يمكن دراسة تطوير آلية الأرشفة، دون اعتبار الوظيفة متقادمة في هذه المرحلة.
+                </p>
+            </article>
+
+            <article class="job-card">
+                <div class="job-card-head">
+                    <div><h3>معاون خدمة</h3><span>شاغلان</span></div>
+                    <span class="job-status">بيانات أولية</span>
+                </div>
+                <p class="job-purpose">
+                    تنفيذ أعمال الخدمات المساندة، بما يشمل النظافة والترتيب وتجهيز المرافق
+                    وتقديم خدمات الضيافة، والمساهمة في توفير بيئة عمل نظيفة ومنظمة
+                    وفق التعليمات والإجراءات المعتمدة.
+                </p>
+                <div class="job-detail-grid">
+                    <div>
+                        <h4>طبيعة المهام الواردة</h4>
+                        <ul>
+                            <li>المحافظة على نظافة بيئة العمل.</li>
+                            <li>ترتيب المرافق وتجهيزها.</li>
+                            <li>تقديم خدمات الضيافة.</li>
+                            <li>تنفيذ الخدمات المساندة وفق التوجيهات.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>ملاحظات التحليل</h4>
+                        <ul>
+                            <li>طبيعة الوظيفة خدمية مساندة عامة وغير تخصصية.</li>
+                            <li>المهام التفصيلية الفعلية تحتاج إلى تحقق.</li>
+                            <li>لم تتوفر ضمن المستندات المستلمة بطاقة وصف وظيفي رسمية لهذا المسمى.</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="job-insight">
+                    <strong>قراءة أولية:</strong>
+                    لا يظهر ارتباط مباشر بين المهام الأساسية والتحول الرقمي؛
+                    وقد يكون محور تنظيم المهام واحتياج الخدمة أكثر صلة بالدراسة.
+                </p>
+            </article>
+
+        </div>
+
+        <p class="data-note">
+            ملاحظة: تم الفصل بين ما ورد في الوصف الوظيفي أو البيانات المستلمة وبين الملاحظات الميدانية.
+            هذه قراءات أولية وليست تصنيفاً نهائياً للتأثر.
+        </p>
+    </section>
+
+    <!-- المؤهلات والتخصصات -->
+    <section class="retirement-section" id="qualifications">
+        <div class="section-title">
+            <div>
+                <h2>تحليل المؤهلات والتخصصات</h2>
+                <p>التوزيع التعليمي لشاغلي المسميات الأربعة في المرحلة التجريبية.</p>
+            </div>
+            <span class="section-tag">18 شاغلاً</span>
+        </div>
+
+        <div class="qualification-cards">
+
+            <article class="qualification-card">
+                <div class="qualification-head">
+                    <h3>مدخل بيانات</h3><span>9 شاغلين</span>
+                </div>
+                <div class="qualification-stats">
+                    <div><strong>4</strong><span>دبلوم · 44.4%</span></div>
+                    <div><strong>5</strong><span>ثانوية عامة · 55.6%</span></div>
+                </div>
+                <ul>
+                    <li>إدارة الأعمال: 2</li>
+                    <li>اللغة الإنجليزية: 1</li>
+                    <li>الدراسات الفنية: 1</li>
+                    <li>الثانوية العامة: 5 (التخصص غير محدد)</li>
+                </ul>
+            </article>
+
+            <article class="qualification-card">
+                <div class="qualification-head">
+                    <h3>مراسل</h3><span>6 شاغلين</span>
+                </div>
+                <div class="qualification-stats">
+                    <div><strong>2</strong><span>ابتدائي · 33.3%</span></div>
+                    <div><strong>3</strong><span>إعدادي · 50%</span></div>
+                    <div><strong>1</strong><span>ثانوي · 16.7%</span></div>
+                </div>
+                <p>لا توجد تخصصات مسجلة.</p>
+            </article>
+
+            <article class="qualification-card">
+                <div class="qualification-head">
+                    <h3>منظم ملفات</h3><span>شاغل واحد</span>
+                </div>
+                <div class="qualification-stats">
+                    <div><strong>1</strong><span>الحادي عشر · 100%</span></div>
+                </div>
+                <p>التخصص غير مسجل.</p>
+            </article>
+
+            <article class="qualification-card">
+                <div class="qualification-head">
+                    <h3>معاون خدمة</h3><span>شاغلان</span>
+                </div>
+                <div class="qualification-stats">
+                    <div><strong>2</strong><span>ابتدائي · 100%</span></div>
+                </div>
+                <p>لا توجد تخصصات مسجلة.</p>
+            </article>
+
+        </div>
+
+        <p class="data-note">
+            ملاحظة: يعرض هذا القسم بيانات المؤهلات كما وردت في الحصر،
+            ولا يمثل تقييماً لمدى ملاءمة المؤهل للوظيفة.
+            وتقتصر هذه المرحلة على أربعة مسميات من أصل ثمانية.
+        </p>
+    </section>
+
+    <section class="placeholder-section" id="analysis">
+        <div>
+            <h2>التحليلات التفصيلية</h2>
+            <p>
+                سيتم استكمال تحليل المهام الفعلية ومقارنة متطلبات الوظائف
+                بطبيعة العمل، واستكمال المسميات الأربعة المتبقية.
+            </p>
+        </div>
+        <span class="coming-soon">سيتم استكمالها</span>
+    </section>
+
+    <section class="placeholder-section" id="recommendations">
+        <div>
+            <h2>التوصيات والمعالجات</h2>
+            <p>عرض نتائج التقييم الأولي والمعالجات المقترحة بعد استكمال مراحل التحليل.</p>
+        </div>
+        <span class="coming-soon">قيد الإعداد</span>
+    </section>
+
+    <footer>
+        <span>وزارة الإسكان والتخطيط العمراني – سلطنة عُمان</span>
+        <span>مشروع ارتقاء © 2026</span>
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

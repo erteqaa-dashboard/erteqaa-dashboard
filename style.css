@@ -1,0 +1,1202 @@
+
+:root {
+    --navy: #142f50;
+    --navy-light: #244b70;
+    --gold: #c6a15b;
+    --background: #f5f7fa;
+    --white: #ffffff;
+    --text: #27394e;
+    --muted: #8290a1;
+    --border: #e9edf2;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Alexandria", Tahoma, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    direction: rtl;
+    line-height: 1.8;
+}
+
+/* رأس الصفحة */
+
+.header {
+    background: var(--navy);
+    color: white;
+    padding: 17px 5.5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.logo {
+    width: 46px;
+    height: 46px;
+    border: 1.5px solid var(--gold);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e5c780;
+    font-size: 25px;
+}
+
+.brand h1 {
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.brand p {
+    color: #c7d2df;
+    font-size: 10px;
+}
+
+.ministry {
+    text-align: left;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.ministry span {
+    display: block;
+    color: #e4c47f;
+    font-size: 11px;
+}
+
+/* المحتوى */
+
+.main-container {
+    max-width: 1450px;
+    margin: auto;
+    padding: 26px 5.5%;
+}
+
+/* بطاقة الترحيب */
+
+.welcome {
+    background: white;
+    padding: 23px 28px;
+    border-radius: 14px;
+    border-right: 4px solid var(--gold);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px rgba(16,43,78,0.035);
+}
+
+.welcome-label,
+.mini-label {
+    color: #ae8b4d;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.welcome h2 {
+    color: var(--navy);
+    font-size: 20px;
+    margin: 4px 0;
+}
+
+.welcome p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.project-number {
+    color: var(--navy);
+    font-size: 21px;
+    font-weight: 800;
+    direction: ltr;
+    text-align: center;
+}
+
+.project-number span {
+    display: block;
+    color: var(--gold);
+    font-size: 11px;
+}
+
+/* نبذة المشروع */
+
+.about-section {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 19px 23px;
+    margin-top: 18px;
+}
+
+.about-heading h2 {
+    color: var(--navy);
+    font-size: 16px;
+    margin-top: 2px;
+}
+
+.about-section > p {
+    color: #718095;
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+/* محاور التحول */
+
+.pillars {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 15px;
+}
+
+.pillar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f6f8fb;
+    border: 1px solid #edf0f4;
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 10px;
+    color: #44566d;
+}
+
+.pillar-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.digital {
+    background: #3b82b8;
+}
+
+.tasks {
+    background: #c6a15b;
+}
+
+.aging {
+    background: #8796a9;
+}
+
+/* نطاق الدراسة */
+
+.scope {
+    margin-top: 13px;
+    padding-top: 11px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-size: 10px;
+}
+
+.scope span {
+    color: var(--muted);
+}
+
+.scope strong {
+    color: var(--navy);
+    font-weight: 600;
+}
+
+/* شريط التنقل */
+
+.dashboard-nav {
+    display: flex;
+    gap: 7px;
+    margin-top: 20px;
+    padding: 6px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    width: fit-content;
+    max-width: 100%;
+    flex-wrap: wrap;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: #718095;
+    padding: 8px 15px;
+    border-radius: 7px;
+    font-size: 10px;
+    transition: 0.2s;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: var(--navy);
+    color: white;
+}
+
+/* عناوين الأقسام */
+
+.section-title {
+    margin: 26px 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.section-title h2 {
+    color: var(--navy);
+    font-size: 16px;
+}
+
+.section-title p {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.section-tag {
+    background: #eee7d9;
+    color: #8e713e;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+/* بطاقات المؤشرات */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 13px;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 17px;
+    transition: 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(16,43,78,0.06);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+}
+
+.card-top > span {
+    font-size: 10px;
+    color: #728095;
+}
+
+.card-icon {
+    width: 27px;
+    height: 27px;
+    border-radius: 7px;
+    background: #f1f4f8;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.card h3 {
+    font-size: 25px;
+    color: var(--navy);
+    margin-top: 13px;
+    font-weight: 700;
+}
+
+.card small {
+    font-size: 9px;
+    color: #a18a60;
+}
+
+.card .status-text {
+    font-size: 15px;
+    margin: 20px 0 8px;
+}
+
+/* قسم تحليل التقاعد */
+
+.retirement-section {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    margin-top: 24px;
+}
+
+.retirement-section .section-title {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* ملخص نسب التقاعد */
+
+.retirement-summary {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 23px;
+}
+
+.retirement-box {
+    background: #f7f9fc;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 17px 20px;
+    border-right: 3px solid var(--gold);
+}
+
+.retirement-box span {
+    display: block;
+    color: #65768a;
+    font-size: 11px;
+}
+
+.retirement-box h3 {
+    color: var(--navy);
+    font-size: 27px;
+    margin-top: 5px;
+    direction: ltr;
+    text-align: right;
+}
+
+.retirement-box small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* جدول المسميات الوظيفية */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.table-container h3 {
+    color: var(--navy);
+    font-size: 13px;
+    padding: 15px 17px;
+    background: #fafbfd;
+    border-bottom: 1px solid var(--border);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    min-width: 650px;
+    font-size: 11px;
+}
+
+.data-table th,
+.data-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.data-table thead th {
+    background: #f0f3f7;
+    color: var(--navy);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.data-table tbody td {
+    color: #52647a;
+}
+
+.data-table tbody tr:nth-child(even) {
+    background: #fafbfd;
+}
+
+.data-table tbody tr:hover {
+    background: #f3f6fa;
+}
+
+.data-table tfoot th {
+    background: #edf2f7;
+    color: var(--navy);
+    font-weight: 700;
+    border-bottom: none;
+    border-top: 2px solid #d9e1eb;
+}
+
+/* ملاحظة البيانات */
+
+.data-note {
+    background: #faf8f3;
+    border-right: 3px solid var(--gold);
+    border-radius: 6px;
+    padding: 11px 14px;
+    margin-top: 16px;
+    color: #7c6b4e;
+    font-size: 10px;
+    line-height: 2;
+}
+
+/* بطاقات تحليل الأوصاف الوظيفية */
+
+.job-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.job-card,
+.qualification-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 2px 10px rgba(16,43,78,0.025);
+}
+
+.job-card-head,
+.qualification-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 11px;
+    margin-bottom: 12px;
+}
+
+.job-card-head h3,
+.qualification-head h3 {
+    color: var(--navy);
+    font-size: 15px;
+}
+
+.job-card-head span:not(.job-status),
+.qualification-head span {
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.job-status {
+    background: #edf3f8;
+    color: #41617e;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.job-status.warning {
+    background: #f7f1e6;
+    color: #92723b;
+}
+
+.job-purpose {
+    font-size: 10px;
+    color: #586b80;
+    margin-bottom: 13px;
+}
+
+.job-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.job-detail-grid h4 {
+    font-size: 10px;
+    color: var(--navy);
+    margin-bottom: 5px;
+}
+
+.job-detail-grid ul {
+    padding-right: 17px;
+    color: #66778a;
+    font-size: 9px;
+    line-height: 2;
+}
+
+.job-insight {
+    background: #f7f9fc;
+    border-right: 3px solid var(--gold);
+    border-radius: 6px;
+    padding: 9px 11px;
+    margin-top: 13px;
+    color: #5f6f82;
+    font-size: 9px;
+    line-height: 2;
+}
+
+.job-insight strong {
+    color: var(--navy);
+}
+
+/* بطاقات المؤهلات والتخصصات */
+
+.qualification-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.qualification-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 12px 0;
+}
+
+.qualification-stats div {
+    flex: 1;
+    min-width: 105px;
+    background: #f6f8fb;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px;
+    text-align: center;
+}
+
+.qualification-stats strong {
+    display: block;
+    color: var(--navy);
+    font-size: 22px;
+}
+
+.qualification-stats span {
+    display: block;
+    color: #758397;
+    font-size: 9px;
+}
+
+.qualification-card ul {
+    padding-right: 17px;
+    color: #64758a;
+    font-size: 10px;
+    line-height: 2;
+}
+
+.qualification-card p {
+    font-size: 10px;
+    color: #64758a;
+    margin-top: 8px;
+}
+
+/* أقسام قيد الإعداد */
+
+.placeholder-section {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 19px 22px;
+    margin-top: 17px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.placeholder-section h2 {
+    color: var(--navy);
+    font-size: 13px;
+}
+
+.placeholder-section p {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.coming-soon {
+    background: #f5f2eb;
+    color: #967b4a;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+/* التذييل */
+
+footer {
+    margin-top: 28px;
+    padding: 15px 0;
+    border-top: 1px solid #e2e7ed;
+    display: flex;
+    justify-content: space-between;
+    color: #8a96a5;
+    font-size: 9px;
+}
+
+/* التوافق مع الشاشات */
+
+@media (max-width: 900px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .main-container {
+        padding: 22px 4%;
+    }
+
+    .job-cards,
+    .qualification-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .header {
+        padding: 15px 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .main-container {
+        padding: 15px;
+    }
+
+    .welcome {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .pillars {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dashboard-nav {
+        width: 100%;
+    }
+
+    .scope,
+    footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .retirement-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .retirement-section {
+        padding: 15px;
+    }
+
+    .section-title {
+        align-items: flex-start;
+    }
+
+    .placeholder-section {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .job-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .job-card,
+    .qualification-card {
+        padding: 14px;
+    }
+}
+
+/* شاشة تفاصيل المسمى الوظيفي */
+
+.job-details-page[hidden] {
+    display: none !important;
+}
+
+.job-details-page {
+    animation: detailsFadeIn 0.35s ease;
+}
+
+@keyframes detailsFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* زر العودة */
+
+.back-button {
+    background: #f1f4f8;
+    color: var(--navy);
+    border: 1px solid var(--border);
+    padding: 9px 17px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.2s;
+    margin-bottom: 20px;
+}
+
+.back-button:hover {
+    background: var(--navy);
+    color: white;
+}
+
+/* عناوين تفاصيل الوظيفة */
+
+.details-subheading {
+    color: var(--navy);
+    font-size: 14px;
+    margin: 22px 0 12px;
+    padding-right: 10px;
+    border-right: 3px solid var(--gold);
+}
+
+/* البطاقات القابلة للضغط */
+
+.clickable-job-card {
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.clickable-job-card:hover,
+.clickable-job-card:focus-visible {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(16, 43, 78, 0.08);
+    outline: none;
+}
+
+.job-details-page .job-card,
+.job-details-page .qualification-card {
+    cursor: default;
+    transform: none;
+}
+
+/* توافق شاشة التفاصيل مع الهاتف */
+
+@media (max-width: 550px) {
+    .back-button {
+        width: 100%;
+    }
+
+    .details-subheading {
+        font-size: 12px;
+    }
+}
+
+/* البطاقات المختصرة للمسميات الوظيفية */
+
+.job-menu-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.job-menu-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 19px;
+    transition: 0.25s ease;
+}
+
+.job-menu-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 6px 18px rgba(16,43,78,0.05);
+}
+
+.menu-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 17px;
+}
+
+.menu-card-top h3 {
+    color: var(--navy);
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.menu-card-count {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.menu-card-status {
+    background: #f1f4f8;
+    color: #526b84;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.details-button {
+    width: 100%;
+    border: none;
+    border-radius: 7px;
+    background: var(--navy);
+    color: white;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 10px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    transition: 0.2s;
+}
+
+.details-button:hover {
+    background: var(--navy-light);
+}
+
+.details-button span {
+    font-size: 15px;
+}
+
+/* شاشة التفاصيل */
+
+.job-details-page[hidden] {
+    display: none !important;
+}
+
+.job-details-page {
+    animation: detailsFadeIn 0.3s ease;
+}
+
+@keyframes detailsFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.back-button {
+    background: #f1f4f8;
+    color: var(--navy);
+    border: 1px solid var(--border);
+    padding: 9px 17px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: 0.2s;
+}
+
+.back-button:hover {
+    background: var(--navy);
+    color: white;
+}
+
+.details-subheading {
+    color: var(--navy);
+    font-size: 14px;
+    margin: 22px 0 12px;
+    padding-right: 10px;
+    border-right: 3px solid var(--gold);
+}
+
+@media (max-width: 550px) {
+    .job-menu-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-card-top {
+        flex-wrap: wrap;
+    }
+
+    .back-button {
+        width: 100%;
+    }
+}
+
+/* وضع تبويبة التفاصيل المستقلة */
+
+body.detail-mode {
+    background: #f5f7fa;
+}
+
+body.detail-mode .header {
+    display: none;
+}
+
+body.detail-mode .main-container {
+    max-width: 1100px;
+    padding: 25px 4%;
+    margin: auto;
+}
+
+.job-details-page[hidden] {
+    display: none !important;
+}
+
+.job-details-page {
+    display: block;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px;
+    min-height: 75vh;
+    animation: detailAppear 0.3s ease;
+}
+
+@keyframes detailAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* الشريط العلوي للتبويبة */
+
+.detail-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid var(--border);
+}
+
+.detail-topbar > span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.back-button {
+    background: #f1f4f8;
+    color: var(--navy);
+    border: 1px solid var(--border);
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.back-button:hover {
+    background: var(--navy);
+    color: white;
+}
+
+/* عنوان المسمى داخل التبويبة */
+
+.detail-heading {
+    padding: 23px 0 15px;
+}
+
+.detail-heading h1 {
+    color: var(--navy);
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.detail-heading p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* عناوين تفاصيل المسمى */
+
+.details-subheading {
+    color: var(--navy);
+    font-size: 14px;
+    margin: 20px 0 12px;
+    padding-right: 11px;
+    border-right: 3px solid var(--gold);
+}
+
+/* البطاقات داخل التبويبة */
+
+.job-details-page .job-card,
+.job-details-page .qualification-card {
+    width: 100%;
+    margin-bottom: 15px;
+    cursor: default;
+    transform: none;
+}
+
+.job-details-page .job-card:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+@media (max-width: 550px) {
+
+    body.detail-mode .main-container {
+        padding: 12px;
+    }
+
+    .job-details-page {
+        padding: 15px;
+    }
+
+    .detail-topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .back-button {
+        width: 100%;
+    }
+
+    .detail-heading h1 {
+        font-size: 19px;
+    }
+}
+
+/* تبويبة المسمى الوظيفي المستقلة */
+
+body.detail-mode .header {
+    display: none !important;
+}
+
+body.detail-mode .main-container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px 4%;
+}
+
+.job-details-page[hidden] {
+    display: none !important;
+}
+
+.job-details-page {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 28px;
+    min-height: 75vh;
+    animation: detailAppear 0.3s ease;
+}
+
+@keyframes detailAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.detail-heading {
+    padding: 0 0 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.detail-heading h1 {
+    color: var(--navy);
+    font-size: 23px;
+}
+
+.detail-heading p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.details-subheading {
+    color: var(--navy);
+    font-size: 15px;
+    margin: 25px 0 13px;
+    padding-right: 11px;
+    border-right: 3px solid var(--gold);
+}
+
+.job-details-page .job-card,
+.job-details-page .qualification-card {
+    width: 100%;
+    margin-bottom: 15px;
+    cursor: default;
+    transform: none;
+}
+
+.detail-bottom {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+}
+
+.detail-bottom .back-button {
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 25px;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.detail-bottom .back-button:hover {
+    background: var(--navy-light);
+}
+
+@media (max-width: 550px) {
+    body.detail-mode .main-container {
+        padding: 12px;
+    }
+
+    .job-details-page {
+        padding: 17px;
+    }
+
+    .detail-heading h1 {
+        font-size: 19px;
+    }
+}
+
+/* ضمان إخفاء العناصر عند استخدام hidden */
+[hidden] {
+    display: none !important;
+}
+
+/* إخفاء التحليلات والتوصيات من الشاشة الرئيسية */
+body:not(.detail-mode) .placeholder-section {
+    display: none !important;
+}
